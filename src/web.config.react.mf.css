@@ -1,0 +1,89 @@
+:root {
+    --rnv_h1_font_size: 36px;
+    --rnv_h2_font_size: 32px;
+    --rnv_h3_font_size: 28px;
+    --rnv_h4_font_size: 24px;
+    --rnv_h5_font_size: 18px;
+    --rnv_h6_font_size: 16px;
+    --rnv_p0_font_size: 14px;
+    --rnv_pf_font_size: 12px;
+
+    --rnv_bg_lgt: white;
+
+    --rnv_bp_dft: #0483ca;
+    --rnv_bp_drk: #076397;
+    --rnv_bp_lgt: #4ebcfb;
+    --rnv_bs_dft: #ffffff;
+    --rnv_bs_drk: #888888;
+    --rnv_bs_lgt: #edeff2;
+
+    --rnv_ntf_error_br: #e52320;
+    --rnv_ntf_error_bg: #fce4e5;
+    --rnv_ntf_succe_br: #2793d1;
+    --rnv_ntf_succe_bg: #b9e2eb;
+    --rnv_ntf_infor_br: #00a4c5;
+    --rnv_ntf_infor_bg: #e5f4f8;
+    --rnv_ntf_warni_br: #c7a200;
+    --rnv_ntf_warni_bg: #fbf3ca;
+    --rnv_ntf_inter_br: #8a8f97;
+    --rnv_ntf_inter_bg: #fbfcfd;
+    --rnv_ntf_inter_cl: #888;
+
+    --rnv_ci_dft: #ff9d1b;
+    --rnv_ci_drk: #ff9d1b;
+    --rnv_ci_lgt: #fff;
+
+    --rnv_ct_dft: #fff;
+    --rnv_ct_drk: #000;
+    --rnv_ct_lgt: #8e8a8a;
+    --rnv_ct_ftr: #cacaca;
+    --rnv_cth_ftr: #e6e6e6;
+
+    --rnv_bxs_ss: 0px 0px 0px 0px rgba(0, 0, 0, 0.1);
+    --rnv_bxs_sp: 0px 0.75px 5px 0px rgba(0, 0, 0, 0.1);
+    --rnv_bxs_sr: 2px 2px 4px 0px rgba(0, 0, 0, 0.1);
+    --rnv_bxs_sl: 4px 4px 2.5px 2.5px rgba(0, 0, 0, 0.1);
+
+    --rnv_ldg_bg: #f0f0f0;
+    --rnv_ldg_sb: rgb(255, 255, 255, 0);
+    --rnv_clr_rt: color: rgba(0, 0, 0, 0.45);
+    --rnv_mdc_tx: #888;
+}
+
+.dark_theme {
+    --rnv_bg_lgt: #404040;
+
+    --rnv_bp_dft: #0483ca;
+    --rnv_bp_drk: #076397;
+    --rnv_bp_lgt: #4ebcfb;
+    --rnv_bs_dft: #ffffff;
+    --rnv_bs_drk: #888888;
+    --rnv_bs_lgt: #edeff2;
+
+    --rnv_ntf_error_br: #e52320;
+    --rnv_ntf_error_bg: #fce4e5;
+    --rnv_ntf_succe_br: #2793d1;
+    --rnv_ntf_succe_bg: #b9e2eb;
+    --rnv_ntf_infor_br: #00a4c5;
+    --rnv_ntf_infor_bg: #e5f4f8;
+    --rnv_ntf_warni_br: #c7a200;
+    --rnv_ntf_warni_bg: #fbf3ca;
+    --rnv_ntf_inter_br: #8a8f97;
+    --rnv_ntf_inter_bg: #fbfcfd;
+    --rnv_ntf_inter_cl: #888;
+
+    --rnv_ci_dft: #21adb4;
+    --rnv_ci_drk: #21adb4;
+    --rnv_ci_lgt: #000;
+
+    --rnv_ct_dft: #000;
+    --rnv_ct_drk: #fff;
+
+    --rnv_ct_lgt: #8e8a8a;
+    --rnv_ct_ftr: #cacaca;
+    --rnv_cth_ftr: #e6e6e6;
+}
+
+.rnv-input {
+    margin: 0;
+}

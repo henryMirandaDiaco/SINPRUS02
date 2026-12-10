@@ -1,0 +1,38 @@
+
+// session.KeyTokenCore = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1Vc3VhUmVnaUNvZGlJZGVuIjoiOTM3IiwiVXN1YXJpb1Npc3RlbWEiOiJqZXN1cy55dWpyYSIsImFkbVVzdWFSZWdpVXN1YUFjZGkiOiJqZXN1cy55dWpyYSIsImFkbVVzdWFSZWdpVXN1YU5ldGIiOiJKWUgiLCJhZG1Vc3VhUmVnaUNvZGlDbGllIjoiNzEwMzk3IiwiYWRtVXN1YVJlZ2lOb21iQ2xpZSI6IllVSlJBIEhVQU5DQSBKRVNVUyBDUklTVEhJQU4gIiwiYWRtVXN1YVJlZ2lDb2RpUGVyZiI6IjgwIiwiYWRtVXN1YVJlZ2lDb2RpQWdlbiI6IjIwMSIsImFkbVVzdWFSZWdpRXN0YVVzdWEiOiIwIiwiYWRtVXN1YVJlZ2lDb2RpT3JnYSI6Ijk4IiwiYWRtQWdlblJlZ2lEZXNjQWdlbiI6Ik9GSUNJTkEgQ0VOVFJBTCIsImFkbUFnZW5SZWdpQ29kaURlcGEiOiIyMCIsImFkbURlcGFSZWdpRGVzY0RlcGEiOiJMQSBQQVoiLCJhZG1QZXJmUmVnaUFicmVQZXJmIjoiT1NJIiwiYWRtUGVyZlJlZ2lEZXNjUGVyZiI6Ik9GSUNJQUwgREUgU0VHVVJJREFEIERFIExBIElORk9STUFDSU9OIiwiZXhwIjoxNzQ1NjExNzM5LCJpc3MiOiJESUFDT05JQS5DT1JFIiwiYXVkIjoiRElBQ09OSUEuQ09SRSJ9.hFjP3f5oomlO26PcjklGK7aXE42DqBlFN-Dy-v9l5l4"
+/***************************USUARIO NORMAL */
+// session.CodigoPerfilCore = "24"
+// session.CodigoClienteCore = "640093"
+// session.UsuarioADCore = "ely.escobar"
+/***************************SOLICITANTE */
+// session.CodigoPerfilCore = "102"
+// session.CodigoClienteCore = "744058"
+// session.UsuarioADCore = "julio.oporto"
+/***************************PROPIETARIO */
+// session.CodigoPerfilCore = "999"
+// session.CodigoClienteCore = "428772"
+// session.UsuarioADCore = "limber.romero"
+// session.CodigoPerfilCore = "71"
+// session.CodigoClienteCore = "351912"
+// session.UsuarioADCore = "nieves.salazar"
+/***************************EJECUTOR */
+// session.CodigoPerfilCore = "80"
+// session.CodigoClienteCore = "721016"
+// session.UsuarioADCore = "fabian.luna"
+
+//session.KeyTokenCore = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1Vc3VhUmVnaUNvZGlJZGVuIjoiOTM3IiwiVXN1YXJpb1Npc3RlbWEiOiJqZXN1cy55dWpyYSIsImFkbVVzdWFSZWdpVXN1YUFjZGkiOiJqZXN1cy55dWpyYSIsImFkbVVzdWFSZWdpVXN1YU5ldGIiOiJKWUgiLCJhZG1Vc3VhUmVnaUNvZGlDbGllIjoiNzEwMzk3IiwiYWRtVXN1YVJlZ2lOb21iQ2xpZSI6IllVSlJBIEhVQU5DQSBKRVNVUyBDUklTVEhJQU4gIiwiYWRtVXN1YVJlZ2lDb2RpUGVyZiI6IjgwIiwiYWRtVXN1YVJlZ2lDb2RpQWdlbiI6IjIwMSIsImFkbVVzdWFSZWdpRXN0YVVzdWEiOiIwIiwiYWRtVXN1YVJlZ2lDb2RpT3JnYSI6Ijk4IiwiYWRtQWdlblJlZ2lEZXNjQWdlbiI6Ik9GSUNJTkEgQ0VOVFJBTCIsImFkbUFnZW5SZWdpQ29kaURlcGEiOiIyMCIsImFkbURlcGFSZWdpRGVzY0RlcGEiOiJMQSBQQVoiLCJhZG1QZXJmUmVnaUFicmVQZXJmIjoiT1NJIiwiYWRtUGVyZlJlZ2lEZXNjUGVyZiI6Ik9GSUNJQUwgREUgU0VHVVJJREFEIERFIExBIElORk9STUFDSU9OIiwiZXhwIjoxNzQ3NzUxNTE0LCJpc3MiOiJESUFDT05JQS5DT1JFIiwiYXVkIjoiRElBQ09OSUEuQ09SRSJ9.XDWyfj66vpLzpqWK8uJfZdV2Hdpc-BaVxlk3bVjWOns"
+
+// session.CodigoPerfilCore = "102"
+// session.CodigoClienteCore = "693170"
+// session.UsuarioADCore = "wilson.tallacagua"
+
+// session.CodigoPerfilCore = "152"
+// session.CodigoClienteCore = "710397"
+// session.UsuarioADCore = "jesus.yujra"
+
+// session.CodigoPerfilCore = "80"
+// session.CodigoClienteCore = "721016"
+// session.UsuarioADCore = "fabian.luna"
+
+// import { DataRenuevo } from './01.dynasty/constants/RnvSerialSession'
+// import './01.dynasty/css/web.config.react.mf.css'
