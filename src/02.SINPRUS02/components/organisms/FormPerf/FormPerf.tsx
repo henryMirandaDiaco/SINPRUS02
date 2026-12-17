@@ -50,38 +50,36 @@ export const FormPerf:FC<I_FormPerf> = ( { formRef01 } ) => {
     
     return (
         <>
-            <Flex vertical gap={15} align="center" justify="center">
-                <div style={{ width: '100%' }} >
-                    <Row>
-                        <Col xs={24} sm={24} md={24} lg={24}>
-                            {
-                                action === "editSoli" || action === "infoSoli" || action === "detaSoli" ? <Alert message={ ` Nro de Solicitud: ${ dataSoliPerf?.numeroSolicitud } - Fecha de Registro: ${ dataSoliPerf?.fechaSolicitud } - Estado: ${ dataSoliPerf?.descripcionEstado } - Observaciones: ${ dataSoliPerf?.observacion ? dataSoliPerf?.observacion : "SIN OBSERVACIONES" }`  } type="warning" showIcon /> : null
-                            }
-                        </Col>     
-                    </Row>
-                </div>
-                <div style={{ width: '100%' }}>
-                    <InfoFormPerf DATA_CARG_INFO={ dataMaesPerf }  />
-                </div>
+            <Flex vertical gap={16} align="center" justify="center">
+                <Col xs={24} sm={24} md={24} lg={24} style={{paddingTop: '16px'}}>
+                    {
+                        action === "editSoli" || action === "infoSoli" || action === "detaSoli" ? <Alert message={ ` Nro de Solicitud: ${ dataSoliPerf?.numeroSolicitud } - Fecha de Registro: ${ dataSoliPerf?.fechaSolicitud } - Estado: ${ dataSoliPerf?.descripcionEstado } - Observaciones: ${ dataSoliPerf?.observacion ? dataSoliPerf?.observacion : "SIN OBSERVACIONES" }`  } type="warning" showIcon /> : null
+                    }
+                </Col>     
+                <InfoFormPerf DATA_CARG_INFO={ dataMaesPerf }  />
                 <Form
                     style={{ width: '100%' }}
-                    layout="vertical"
+                    // layout="vertical"
                     form={formPerf}
                 >
-                    <Row align={"top"} gutter={[8, 12]} >    
-                        <Col xs={24} sm={24} md={4} lg={4}>
+                    <Row align={"stretch"} gutter={[8,8]} >    
+                        <Col xs={24} sm={24} md={4} lg={12} >
                             <Form.Item
                                 label="Codigo de Perfil"
                                 name="PRMT_CODI_PERF"
+                                labelCol={{ span: 8 }}      // Ancho que ocupará el label (de 24 columnas)
+                                wrapperCol={{ span: 16 }}   // Ancho que ocupará el input (8 + 16 = 24)
+                                style={{ margin: 0 }}
                             >
-                                <Input disabled size="small" />
+                                <Input disabled size="small" style={{ width: '100%', margin: 0 }} />
                             </Form.Item>
-                        </Col>
 
-                        <Col xs={24} sm={24} md={8} lg={10}>
                             <Form.Item 
                                 label="Nombre de Perfil"
+                                labelCol={{ span: 8 }}      // Ancho que ocupará el label (de 24 columnas)
+                                wrapperCol={{ span: 16 }}
                                 name="PRMT_NOMB_SOPE" 
+                                style={{margin:0}}
                                 rules={
                                     [
                                         {
@@ -105,6 +103,7 @@ export const FormPerf:FC<I_FormPerf> = ( { formRef01 } ) => {
                             >
                                 <Input 
                                     size="small" disabled 
+                                    style={{margin:0}}
                                     onInput={(e: any) => {
                                         const pattern = new RegExp(/^[a-zA-Z0-9\sñÑ\:\,\.()]+$/, 'i')
                                         if(!pattern.test(e.nativeEvent.target.value)){
@@ -114,12 +113,53 @@ export const FormPerf:FC<I_FormPerf> = ( { formRef01 } ) => {
                                     }}
                                 />
                             </Form.Item>
+
+                            {
+                                action === "perfDeta" && tipoSoli === "view" ? null :
+                                <Form.Item 
+                                    label="Propietario de Perfil"
+                                    labelCol={{ span: 8 }}      // Ancho que ocupará el label (de 24 columnas)
+                                    wrapperCol={{ span: 16 }}
+                                    name="PRMT_CODI_PROP" 
+                                    style={{margin:0}}
+                                    rules={
+                                        [
+                                            {
+                                                required: true,
+                                                message: "Porfavor seleccione un propietario para el perfil."
+                                            }
+                                        ]
+                                    }
+                                >
+                                    <Select
+                                        size="small"
+                                        showSearch
+                                        style={{ width: '100%', margin:0 }}
+                                        placeholder="Seleccione un propietario"
+                                        disabled={ action === "infoSoli" || action === "detaSoli" }
+                                        loading={ PROP_SIN_LIST_isLoading }
+                                        status={ PROP_SIN_LIST_isError ? "error" : "" }
+                                        filterOption={(input, option) => {
+                                            const children = option?.children?.toString().toLocaleUpperCase() || "";
+                                            return children.includes(input.toLocaleUpperCase());
+                                        }}
+                                    >
+                                        {
+                                            PROP_SIN_LIST.map( (item, index ) => (
+                                                <Select.Option key={index} value={item.codigoCargo}>{item.nombreCargo}</Select.Option>
+                                            ))
+                                        }
+                                    </Select>
+                                </Form.Item>
+                            }
                         </Col>
 
-                        <Col xs={24} sm={24} md={8} lg={10}>
+                        <Col xs={24} sm={24} md={8} lg={12}>
                             <Form.Item
+                                layout="vertical"
                                 label="Detalle de Solicitud de Perfil" 
                                 name={"PRMT_DETA_SOPE"} 
+                                style={{margin:0}}
                                 rules={
                                     [
                                         {
@@ -142,7 +182,9 @@ export const FormPerf:FC<I_FormPerf> = ( { formRef01 } ) => {
                                 }
                             >
                                 <Input.TextArea size="small" disabled showCount 
-                                    maxLength={150} 
+                                    maxLength={250} 
+                                    rows={2}
+                                    style={{margin:0}}
                                     onInput={(e: any) => {
                                         const pattern = new RegExp(/^[a-zA-Z0-9\sñÑ\:\,\.()]+$/, 'i')
                                         if(!pattern.test(e.nativeEvent.target.value)){
@@ -154,60 +196,22 @@ export const FormPerf:FC<I_FormPerf> = ( { formRef01 } ) => {
                             </Form.Item>
                         </Col>
 
-                        {
-                            action === "perfDeta" && tipoSoli === "view" ? null :
-                            <Col xs={24} sm={24} md={8} lg={12}>
-                                <Form.Item 
-                                    label="Propietario de Perfil"
-                                    name="PRMT_CODI_PROP" 
-                                    rules={
-                                        [
-                                            {
-                                                required: true,
-                                                message: "Porfavor seleccione un propietario para el perfil."
-                                            }
-                                        ]
-                                    }
-                                >
-                                    <Select
-                                        size="small"
-                                        showSearch
-                                        style={{ width: '100%' }}
-                                        placeholder="Seleccione un propietario"
-                                        disabled={ action === "infoSoli" || action === "detaSoli" }
-                                        loading={ PROP_SIN_LIST_isLoading }
-                                        status={ PROP_SIN_LIST_isError ? "error" : "" }
-                                        filterOption={(input, option) => {
-                                            const children = option?.children?.toString().toLocaleUpperCase() || "";
-                                            return children.includes(input.toLocaleUpperCase());
-                                        }}
-                                    >
-                                        {
-                                            PROP_SIN_LIST.map( (item, index ) => (
-                                                <Select.Option key={index} value={item.codigoCargo}>{item.nombreCargo}</Select.Option>
-                                            ))
-                                        }
-                                    </Select>
-                                </Form.Item>
-                            </Col>
-                        }
+                        
                     </Row>
                 </Form>
                 <div style={{ width: '100%' }} >
                     <Row align={"top"} gutter={[8, 8]}>
                         <Col xs={24} sm={24} md={12} lg={12} >
-                            <Card title="Asignacion de Roles a nivel de Sistemas">
-                                <div>
+                            <Card title="Asignacion de Roles a nivel de Sistemas" styles={{body: {padding:'8px 8px' } }}>
+                                {/* <div>
                                     { (TipoRoles + 1) === 1 ? "Dominio" : (TipoRoles + 1) === 2 ? "Integrados" : (TipoRoles + 1) === 3 ? "Externos" : (TipoRoles + 1) === 4 ? "Red" : "S/D"}
-                                </div>
-                                <div style={{ marginTop: 20 }}>
+                                </div> */}
                                     <Flex gap={15} align="flex-start" justify="flex-start">
                                         <Button className={ TipoRoles === 0 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(0)}  >Dominio</Button>
                                         <Button className={ TipoRoles === 1 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(1)}  >Integrados</Button>
                                         <Button className={ TipoRoles === 2 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(2)}  >Externos</Button>
                                         <Button className={ TipoRoles === 3 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(3)}  >Red</Button>
                                     </Flex>
-                                </div>
                                 <Carousel
                                     ref={carouselSist}
                                     afterChange={(current) => setTipoRoles(current)}
@@ -255,14 +259,12 @@ export const FormPerf:FC<I_FormPerf> = ( { formRef01 } ) => {
                             </Card>
                         </Col>
                         <Col xs={24} sm={24} md={12} lg={12} >
-                            <Card title="Asignacion de Accesos a nivel de Menu">
-                                <div style={{ marginTop: 20 }}>
-                                    <Flex gap={15} align="flex-start" justify="flex-start">
-                                        <Button className={ TipoAcce === 0 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(0)} >Netbank</Button>
-                                        <Button className={ TipoAcce === 1 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(1)} >Sai</Button>
-                                        <Button className={ TipoAcce === 2 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(2)} >Renuevo</Button>
-                                    </Flex>
-                                </div>
+                            <Card title="Asignacion de Accesos a nivel de Menu" styles={{body: {padding:'8px 8px' } }}>
+                                <Flex gap={15} align="flex-start" justify="flex-start">
+                                    <Button className={ TipoAcce === 0 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(0)} >Netbank</Button>
+                                    <Button className={ TipoAcce === 1 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(1)} >Sai</Button>
+                                    <Button className={ TipoAcce === 2 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(2)} >Renuevo</Button>
+                                </Flex>
                                 <Carousel
                                     ref={carouselAcce}
                                     afterChange={(current) => setTipoAcce(current)}

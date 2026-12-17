@@ -132,20 +132,18 @@ export const TableRoleSist:FC<I_TableRoleSist> = ( { PRMT_CODI_SIST = 0, PRMT_CO
 
     return (
         <RnvLoading rnv_Loading={LIST_SIRO_SIN_isLoading || LIST_ACCE_PERF_isLoading}>
-            <Flex vertical gap={15}>
+            <Flex vertical gap={8} style={{display:'flex', alignItems:'flex-end'}}>
                 {
                     action === "infoSoli" || action === "detaSoli" || ( action === "creaSoli" && tipoSoli === "view" ) || (action === "perfDeta" && tipoSoli === "view")
                     ? null
                     : 
-                    <div>
-                        <Button 
-                            className="rnv_btp_dft" 
-                            size="small" 
-                            icon={ <Icon path={ PRMT_DATA_SIST.length == 0 ? mdiPlaylistCheck : mdiFormatListCheckbox } size={.8} /> } 
-                            onClick={ () => onSeleSistPerf( "", "", false, PRMT_TIPO_SIST, 0 ) }
-                            
-                        > { PRMT_DATA_SIST.length == 0 ? "Selecionar todos" : "Deseleccionar todos"} </Button>
-                    </div>
+                    <Button 
+                        className="rnv_btp_dft" 
+                        size="small" 
+                        icon={ <Icon path={ PRMT_DATA_SIST.length == 0 ? mdiPlaylistCheck : mdiFormatListCheckbox } size={.8} /> } 
+                        onClick={ () => onSeleSistPerf( "", "", false, PRMT_TIPO_SIST, 0 ) }
+                        
+                    > { PRMT_DATA_SIST.length == 0 ? "Selecionar todos" : "Deseleccionar todos"} </Button>
                 }
                 
                     <Table 

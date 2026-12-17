@@ -18,6 +18,8 @@ linkStyle.type = "text/css"
 linkStyle.href = ConfigRenuevo!;
 document.head.appendChild(linkStyle)
 
+console.log(import.meta.env.VITE_APP)
+
 createRoot(document.getElementById(import.meta.env.VITE_APP)!).render(
   DataRenuevo ?
     (<RnvIniProvider>
@@ -25,14 +27,3 @@ createRoot(document.getElementById(import.meta.env.VITE_APP)!).render(
     </RnvIniProvider>) :
     (<RnvErrorPage />)
 )
-
-// createRoot(document.getElementById('SINPRUS02')!).render(
-//     <StrictMode>
-//         {
-//             DataRenuevo 
-//             ? <SINPRUS02 renuevo={DataRenuevo} />
-//             : <RnvErrorPage />
-//         }
-//     </StrictMode>,
-// )
-

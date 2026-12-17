@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Carousel, Col, Flex, Form, Input, Row, Select, Table, TableColumnsType, Tag } from "antd"
+import { Alert, Button, Card, Carousel, Col, Flex, Form, Input, Row, Select, Splitter, Table, TableColumnsType, Tag } from "antd"
 import { FC, useContext, useEffect, useRef, useState } from "react"
 import { AppRnvContext } from "../../../contexts/contextAppRnv/AppRnvContext";
 import { InfoFormPerf } from "../../atoms";
@@ -16,6 +16,7 @@ import { TableCambios } from "../../molecules/TableCambios/TableCambios";
 import { fromatDataCamb } from "../../../utils/U_SINPRUS02";
 
 import './FormSoliPerf.scss'
+import Column from "antd/es/table/Column";
 
 interface I_FormSoliPerf {
     formRef01: any;
@@ -92,6 +93,22 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
         }
     };
 
+    const esSoloLecturaDetalle =
+        tipoSoli === "modiPerf" ||
+        action === "infoSoli" ||
+        action === "detaSoli" ||
+        tipoSoli === "bajaPerf";
+    const esModoSoloVista = action === "infoSoli" || action === "detaSoli";
+    const mostrarTipoSolicitud =
+        action !== "editSoli" && action !== "infoSoli" && action !== "detaSoli";
+    const REGEX_PERFIL = /^[a-zA-Z0-9\sñÑ\:\,\.()]+$/;
+    const validarCaracteresPerfil = (_: unknown, value?: string) => {
+    if (!value || REGEX_PERFIL.test(value)) {
+        return Promise.resolve();
+    }
+    return Promise.reject(new Error("NO SE PERMITEN CARACTERES ESPECIALES."));
+    };
+
     useEffect(() => {
         if( action === "editSoli" || action === "infoSoli" || action === "detaSoli" ){
             if(dataSoliPerf){
@@ -111,7 +128,7 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
     return (
         <>
             <RnvLoading rnv_Loading={SINPRUS02_MUTA_ACCE_PERF_isPending} >
-                <Flex vertical gap={15} align="center" justify="center">
+                <Flex vertical gap={16} align="center" justify="center">
                     <div style={{ width: '100%' }} >
                         <Row>
                             <Col xs={24} sm={24} md={24} lg={24}>
@@ -124,12 +141,162 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                     <div style={{ width: '100%' }}>
                         <InfoFormPerf DATA_CARG_INFO={ dataMaesPerf }  />
                     </div>
+
                     <Form
                         style={{ width: '100%' }}
-                        layout="vertical"
+                        // layout="vertical"
                         form={formSoliPerf}
                     >
-                        <Row align={"top"} gutter={[8, 12]} >
+                        <Row gutter={[16, 12]} align="bottom">
+                            {/* Columna izquierda: datos principales en filas */}
+                            <Col xs={24} md={12}>
+                            {mostrarTipoSolicitud && (
+                                <Form.Item
+                                initialValue={1}
+                                label="Tipo de Solicitud de Perfil"
+                                labelCol={{ span: 8 }}
+                                wrapperCol={{ span: 18 }}
+                                name="PRMT_TIPO_PERF"
+                                style={{ marginBottom: 10 }}
+                                rules={[
+                                    {
+                                    required: true,
+                                    message: "Por favor seleccione un tipo de solicitud de perfil.",
+                                    },
+                                ]}
+                                >
+                                <Select
+                                    showSearch
+                                    allowClear
+                                    size="small"
+                                    style={{ width: "100%" }}
+                                    placeholder="Seleccione un tipo de perfil"
+                                    onChange={(value) => {
+                                    setDataPerf(null);
+                                    setTipoSoliPerf(value, action === "creaSoli" ? "creaSoli" : "infoSoli");
+                                    setTipoPerfil(value);
+                                    }}
+                                    filterOption={(input, option) => {
+                                    const texto = option?.children?.toString().toUpperCase() || "";
+                                    return texto.includes(input.toUpperCase());
+                                    }}
+                                >
+                                    <Select.Option key={0} value={1}>
+                                    Nuevo Perfil
+                                    </Select.Option>
+                                </Select>
+                                </Form.Item>
+                            )}
+
+                            <Form.Item
+                                label="Propietario de Perfil"
+                                name="PRMT_CODI_PROP"
+                                labelCol={{ span: 8 }}
+                                wrapperCol={{ span: 18 }}
+                                style={{ marginBottom: 10 }}
+                                rules={[
+                                {
+                                    required: true,
+                                    message: "Por favor seleccione un propietario para el perfil.",
+                                },
+                                ]}
+                            >
+                                <Select
+                                size="small"
+                                showSearch
+                                allowClear
+                                style={{ width: "100%" }}
+                                placeholder="Seleccione un propietario"
+                                disabled={esModoSoloVista}
+                                loading={PROP_SIN_LIST_isLoading}
+                                status={PROP_SIN_LIST_isError ? "error" : undefined}
+                                filterOption={(input, option) => {
+                                    const texto = option?.children?.toString().toUpperCase() || "";
+                                    return texto.includes(input.toUpperCase());
+                                }}
+                                >
+                                {PROP_SIN_LIST.map((item, index) => (
+                                    <Select.Option key={index} value={item.codigoCargo}>
+                                    {item.nombreCargo}
+                                    </Select.Option>
+                                ))}
+                                </Select>
+                            </Form.Item>
+
+                            <Form.Item
+                                label="Nombre de Perfil"
+                                labelCol={{ span: 8 }}
+                                wrapperCol={{ span: 18 }}
+                                name="PRMT_NOMB_SOPE"
+                                style={{ marginBottom: 0 }}
+                                rules={[
+                                {
+                                    required: true,
+                                    message: "Por favor ingrese un nombre de perfil.",
+                                },
+                                { validator: validarCaracteresPerfil },
+                                ]}
+                            >
+                                <Input
+                                size="small"
+                                allowClear
+                                placeholder="Ej. ANALISTA DE OPERACIONES"
+                                disabled={esSoloLecturaDetalle}
+                                onInput={(e: any) => {
+                                    const input = e.nativeEvent.target;
+                                    const cursor = input.selectionStart;
+                                    const limpio = input.value
+                                    .replace(/[^a-zA-Z0-9\sñÑ\:\,\.()]/g, "")
+                                    .toUpperCase();
+                                    input.value = limpio;
+                                    input.selectionStart = cursor;
+                                    input.selectionEnd = cursor;
+                                }}
+                                />
+                            </Form.Item>
+                            </Col>
+
+                            {/* Columna derecha: detalle multilínea */}
+                            <Col xs={24} md={12}>
+                            <Form.Item
+                                labelCol={{ span: 24 }}
+                                wrapperCol={{ span: 24 }}
+                                label="Detalle de Solicitud de Perfil"
+                                name="PRMT_DETA_SOPE"
+                                style={{ height: "100%", marginBottom: 0 }}
+                                rules={[
+                                {
+                                    required: true,
+                                    message: "Por favor ingrese un detalle del perfil.",
+                                },
+                                { validator: validarCaracteresPerfil },
+                                ]}
+                            >
+                                <Input.TextArea
+                                size="small"
+                                rows={6}
+                                placeholder="Describa el alcance o motivo de la solicitud..."
+                                style={{ width: "100%", resize: "none" }}
+                                disabled={esSoloLecturaDetalle}
+                                showCount
+                                maxLength={150}
+                                onInput={(e: any) => {
+                                    const input = e.nativeEvent.target;
+                                    const cursor = input.selectionStart;
+                                    const limpio = input.value
+                                    .replace(/[^a-zA-Z0-9\sñÑ\:\,\.()]/g, "")
+                                    .toUpperCase();
+                                    input.value = limpio;
+                                    input.selectionStart = cursor;
+                                    input.selectionEnd = cursor;
+                                }}
+                                />
+                            </Form.Item>
+                            </Col>
+                        </Row>
+
+                        {/* <Row 
+                            gutter={[8, 8]} >
                             {
                                 action == "editSoli" || action == "infoSoli" || action === "detaSoli"
                                 ? null
@@ -153,12 +320,6 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                                             size="small"
                                             placeholder="Seleccione un tipo de Perfil"
                                             onChange={ value => {
-                                                // if( value !== 1 ){
-                                                //     setTipoSoliPerf( value, ( action === "creaSoli" ? "creaSoli" : "infoSoli" ) );
-                                                //     setTipoPerfil(value)
-                                                //     setStateModalPerf(true)
-                                                // }else{
-                                                // }
                                                 setDataPerf(null)
                                                 setTipoSoliPerf( value, ( action === "creaSoli" ? "creaSoli" : "infoSoli" ) );
                                                 setTipoPerfil(value)
@@ -300,11 +461,10 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                                     />
                                 </Form.Item>
                             </Col>
-                        </Row>
+                        </Row> */}
                     </Form>
-                    <Card style={{ width: '100%' }} extra={ 
-                        <Flex align="center" justify="space-evenly" gap={5}>
 
+                        <Flex align="end" justify="flex-end" gap={5}>
                             {
                                 action === "creaSoli" && tipoSoli === "altaPerf"
                                 ? 
@@ -337,18 +497,18 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                                 : null
                             }
                         </Flex> 
-                    }>
-                        <Row align={"top"} gutter={[8, 8]}>
-                            <Col xs={24} sm={24} md={12} lg={12} >
-                                <Card title="Asignacion de Roles a nivel de Sistemas">
-                                    <div style={{ marginTop: 20 }}>
-                                        <Flex gap={15} align="flex-start" justify="flex-start">
-                                            <Button className={ TipoRoles === 0 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(0)}  >Dominio</Button>
-                                            <Button className={ TipoRoles === 1 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(1)}  >Integrados</Button>
-                                            <Button className={ TipoRoles === 2 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(2)}  >Externos</Button>
-                                            <Button className={ TipoRoles === 3 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(3)}  >Red</Button>
-                                        </Flex>
-                                    </div>
+
+                    <div style={{ width: '100%'}}>
+                        <Row gutter={[8, 8]}>
+                            <Col xs={24} sm={24} md={12} lg={16} >
+                                <Card title="Asignacion de Roles a nivel de Sistemas" size="small">
+                                    <Flex gap={8} align="stretch" justify="flex-start">
+                                        <Button className={ TipoRoles === 0 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(0)}  >Dominio</Button>
+                                        <Button className={ TipoRoles === 1 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(1)}  >Integrados</Button>
+                                        <Button className={ TipoRoles === 2 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(2)}  >Externos</Button>
+                                        <Button className={ TipoRoles === 3 ? "rnv_btp_dft" : "rnv_bts_dft"}  onClick={() => handleGoToSist(3)}  >Red</Button>
+                                    </Flex>
+
                                     <Carousel
                                         ref={carouselSist}
                                         afterChange={(current) => setTipoRoles(current)}
@@ -356,14 +516,12 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                                         infinite={false}
                                         dots={false}
                                     >
-                                        <div>
-                                            <div className="rnv_form_carusel">
-                                                <TableRoleSist 
-                                                    key={1} 
-                                                    PRMT_TIPO_SIST={1} 
-                                                    PRMT_DATA_SIST={SistDomi.keysSele} 
-                                                /> 
-                                            </div>
+                                        <div className="rnv_form_carusel">
+                                            <TableRoleSist 
+                                                key={1} 
+                                                PRMT_TIPO_SIST={1} 
+                                                PRMT_DATA_SIST={SistDomi.keysSele} 
+                                            /> 
                                         </div>
                                         <div>
                                             <div className="rnv_form_carusel">
@@ -395,15 +553,13 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                                     </Carousel>
                                 </Card>
                             </Col>
-                            <Col xs={24} sm={24} md={12} lg={12} >
-                                <Card title="Asignacion de Accesos a nivel de Menu">
-                                    <div style={{ marginTop: 20 }}>
-                                        <Flex gap={15} align="flex-start" justify="flex-start">
-                                            <Button className={ TipoAcce === 0 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(0)} >Netbank</Button>
-                                            <Button className={ TipoAcce === 1 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(1)} >Sai</Button>
-                                            <Button className={ TipoAcce === 2 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(2)} >Renuevo</Button>
-                                        </Flex>
-                                    </div>
+                            <Col xs={24} sm={24} md={12} lg={8} >
+                                <Card title="Asignacion de Accesos a nivel de Menu" size="small">
+                                    <Flex gap={8} align="stretch" justify="flex-start">
+                                        <Button className={ TipoAcce === 0 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(0)} >Netbank</Button>
+                                        <Button className={ TipoAcce === 1 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(1)} >Sai</Button>
+                                        <Button className={ TipoAcce === 2 ? "rnv_btp_dft" : "rnv_bts_dft" } onClick={() => handleGoToAcce(2)} >Renuevo</Button>
+                                    </Flex>
                                     <Carousel
                                         ref={carouselAcce}
                                         afterChange={(current) => setTipoAcce(current)}
@@ -411,53 +567,47 @@ export const FormSoliPerf:FC<I_FormSoliPerf> = ( { formRef01 } ) => {
                                         infinite={false}
                                         dots={false}
                                     >
-                                        <div>
-                                            <div className="rnv_form_carusel">
-                                                <TableAcceInfx 
-                                                    key={1} 
-                                                    PRMT_TIPO_SIST={3} 
-                                                    PRMT_DATA_ACCE={accesNtb.keysSele} 
-                                                    PRMT_DATA_ACCE_COPY={SINPRUS02_ACCE_NTB_PERF_COPY}
-                                                    PRMT_NULL_PERF={accesNtb.nullPerf}
-                                                    PRMT_ADDI_PERF={accesNtb.addiPerf}
-                                                    PRMT_LIST_ACCE_SOLI={ 
-                                                        dataSoliPerf ? dataSoliPerf.sistemasIntegrados.find( it => it.codigoSistema === 3 )?.accesos : []
-                                                    } 
-                                                />    
-                                            </div>
+                                        <div className="rnv_form_carusel">
+                                            <TableAcceInfx 
+                                                key={1} 
+                                                PRMT_TIPO_SIST={3} 
+                                                PRMT_DATA_ACCE={accesNtb.keysSele} 
+                                                PRMT_DATA_ACCE_COPY={SINPRUS02_ACCE_NTB_PERF_COPY}
+                                                PRMT_NULL_PERF={accesNtb.nullPerf}
+                                                PRMT_ADDI_PERF={accesNtb.addiPerf}
+                                                PRMT_LIST_ACCE_SOLI={ 
+                                                    dataSoliPerf ? dataSoliPerf.sistemasIntegrados.find( it => it.codigoSistema === 3 )?.accesos : []
+                                                } 
+                                            />    
                                         </div>
-                                        <div>
-                                            <div className="rnv_form_carusel">
-                                                <TableAcceInfx 
-                                                    key={2} 
-                                                    PRMT_TIPO_SIST={4} 
-                                                    PRMT_DATA_ACCE={accesSai.keysSele} 
-                                                    PRMT_DATA_ACCE_COPY={SINPRUS02_ACCE_SAI_PERF_COPY}
-                                                    PRMT_NULL_PERF={accesSai.nullPerf}
-                                                    PRMT_ADDI_PERF={accesSai.addiPerf}
-                                                    PRMT_LIST_ACCE_SOLI={ 
-                                                        dataSoliPerf ? dataSoliPerf.sistemasIntegrados.find( it => it.codigoSistema === 4 )?.accesos : [] 
-                                                    }
-                                                />    
-                                            </div>
+                                        <div className="rnv_form_carusel">
+                                            <TableAcceInfx 
+                                                key={2} 
+                                                PRMT_TIPO_SIST={4} 
+                                                PRMT_DATA_ACCE={accesSai.keysSele} 
+                                                PRMT_DATA_ACCE_COPY={SINPRUS02_ACCE_SAI_PERF_COPY}
+                                                PRMT_NULL_PERF={accesSai.nullPerf}
+                                                PRMT_ADDI_PERF={accesSai.addiPerf}
+                                                PRMT_LIST_ACCE_SOLI={ 
+                                                    dataSoliPerf ? dataSoliPerf.sistemasIntegrados.find( it => it.codigoSistema === 4 )?.accesos : [] 
+                                                }
+                                            />    
                                         </div>
-                                        <div>
-                                            <div className="rnv_form_carusel">
-                                                <TableAcceRnv 
-                                                    key={3} 
-                                                    PRMT_TIPO_SIST={17} 
-                                                    PRMT_DATA_ACCE={accesRnv.keysSele}
-                                                    PRMT_DATA_ACCE_COPY={SINPRUS02_ACCE_RNV_PERF_COPY}
-                                                    PRMT_ADDI_PERF={accesRnv.addiPerf }
-                                                    PRMT_NULL_PERF={accesRnv.nullPerf }
-                                                />
-                                            </div>
+                                        <div className="rnv_form_carusel">
+                                            <TableAcceRnv 
+                                                key={3} 
+                                                PRMT_TIPO_SIST={17} 
+                                                PRMT_DATA_ACCE={accesRnv.keysSele}
+                                                PRMT_DATA_ACCE_COPY={SINPRUS02_ACCE_RNV_PERF_COPY}
+                                                PRMT_ADDI_PERF={accesRnv.addiPerf }
+                                                PRMT_NULL_PERF={accesRnv.nullPerf }
+                                            />
                                         </div>
                                     </Carousel>
                                 </Card>
                             </Col>
                         </Row>
-                    </Card>
+                    </div>
                 </Flex>
                 
                 <RnvModals title="Lista de Perfiles" width={1000} centered rnv_typeEventModap="rnv_inf" open={StateModalPerf} destroyOnClose rnv_onCanc={ () => { 

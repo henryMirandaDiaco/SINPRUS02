@@ -278,68 +278,100 @@ export const TableAcceInfx:FC<I_TableAcceInfx> = ( { PRMT_TIPO_SIST, PRMT_DATA_A
     }, [PRMT_TIPO_SIST, LIST_SIN_ACCE_IFX, SIN_PERF_SIST_ROLE_DEFA, LIST_SIN_ACCE_SOLI_INFX, CODI_PERF_SOLI_INFX, action, PRMT_ADDI_PERF, tipoSoliPerf, dataSelePerf, ACCE_NTB_PERF, ACCE_SAI_PERF, CHAN_ROLE_EDIT_SOLI])
 
     return (
-        <Flex vertical gap={15}>
+        <Flex vertical gap={8}>
             <Form
                 form={FORM_PERF_SELE_SIST}
                 style={{ width: '100%' }}
-                layout="vertical"
+                // layout="vertical"
             >
-                <Row align={"top"} gutter={[8, 8]} >
-                    <Col xs={24} sm={24} md={ action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" ? 24 : 16} lg={action === "infoSoli" || action === "detaSoli" ? 24 : 16}>
+                <Row gutter={[8, 0]} style={{ justifyItems: "stretch" }}>
+                    <Col
+                        xs={24}
+                        sm={24}
+                        md={action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" ? 24 : 16}
+                        lg={action === "infoSoli" || action === "detaSoli" ? 24 : 16}
+                    >
                         <Form.Item
-                            label={ PRMT_TIPO_SIST == 3 ? "Netbank" : "Sai" }
+                            label={PRMT_TIPO_SIST == 3 ? "Netbank" : "Sai"}
                             name="FS_PERF_SIST"
+                            style={{ marginBottom: 0 }}
                         >
-                            <Select         
+                            <Select
                                 size="small"
                                 showSearch
+                                style={{ width: "100%", margin: 0 }}
                                 placeholder="Seleccione un perfil..."
-                                loading={ LIST_SIN_PERF_SIST_isLoading }
-                                status={ LIST_SIN_PERF_SIST_isError ? "error" : "" }
-                                // disabled={ PerfCopy || PRMT_ADDI_PERF || action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" }
-                                disabled={ PRMT_ADDI_PERF || action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
-                                onChange={ ( value ) => {
-                                    onChange_OBJEC_NEW_ROLE({ nombre: "", perfilExistente: 1, abreviacion: value })
-                                    onChange_STAT_CHAN_COPY(true)
-                                    setCHAN_ROLE_EDIT_SOLI(true)
+                                loading={LIST_SIN_PERF_SIST_isLoading}
+                                status={LIST_SIN_PERF_SIST_isError ? "error" : ""}
+                                disabled={
+                                    PRMT_ADDI_PERF ||
+                                    action === "infoSoli" ||
+                                    action === "detaSoli" ||
+                                    tipoSoli === "bajaPerf" ||
+                                    tipoSoli === "view"
+                                }
+                                onChange={(value) => {
+                                    onChange_OBJEC_NEW_ROLE({ nombre: "", perfilExistente: 1, abreviacion: value });
+                                    onChange_STAT_CHAN_COPY(true);
+                                    setCHAN_ROLE_EDIT_SOLI(true);
                                 }}
                                 filterOption={(input, option) => {
                                     const children = option?.children?.toString().toLocaleUpperCase() || "";
                                     return children.includes(input.toLocaleUpperCase());
                                 }}
                             >
-                                {
-                                    LIST_SIN_PERF_SIST.map((item, index) => (
-                                        <Select.Option key={index} value={item.abreviacion}>{ item.id + " - " + item.abreviacion + " - " + item.nombre}</Select.Option>
-                                    ))
-                                }
+                                {LIST_SIN_PERF_SIST.map((item, index) => (
+                                    <Select.Option key={index} value={item.abreviacion}>
+                                        {item.id + " - " + item.abreviacion + " - " + item.nombre}
+                                    </Select.Option>
+                                ))}
                             </Select>
                         </Form.Item>
                     </Col>
-                    {
-                        action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || (action === "perfDeta" && tipoSoli === "view") ? null : 
+
+                    {action === "infoSoli" ||
+                    action === "detaSoli" ||
+                    tipoSoli === "bajaPerf" ||
+                    (action === "perfDeta" && tipoSoli === "view") ? null : (
                         <Col xs={24} sm={24} md={8} lg={8}>
-                            <Form.Item
-                                label="Acciones"
-                            >
-                                <Flex gap={5} align="center" justify="flex-start">
-                                    {
-                                        !PRMT_ADDI_PERF 
-                                        ? 
-                                            <>
-                                                <Button className="rnv_btp_dft" size="small" icon={ <Icon path={mdiPlus} size={.8} />} onClick={ () => onChange_STATE_NEW_ROLE(true) } />
-                                            </>
-                                        :   <>
-                                                <Button className="rnv_btp_dft" size="small" icon={ <Icon path={mdiPencil} size={.8} />} onClick={ () => onChange_STATE_NEW_ROLE(true) } />
-                                                <Button className="rnv_btp_dft" size="small" icon={ <Icon path={mdiDelete} size={.8} />} onClick={ () => onDeleRoleAcce( LIST_SIN_PERF_SIST.find( it => it.abreviacion === SIN_PERF_SIST_ROLE_DEFA.abreviacion ) ) }/>
-                                            </>
-                                    }
+                            <Form.Item style={{ marginBottom: 0 }}>
+                                <Flex gap={8} align="center" justify="flex-start" style={{ margin: 0 }}>
+                                    {!PRMT_ADDI_PERF ? (
+                                        <Button
+                                            className="rnv_btp_dft"
+                                            size="small"
+                                            icon={<Icon path={mdiPlus} size={0.8} />}
+                                            onClick={() => onChange_STATE_NEW_ROLE(true)}
+                                        />
+                                    ) : (
+                                        <>
+                                            <Button
+                                                className="rnv_btp_dft"
+                                                size="small"
+                                                icon={<Icon path={mdiPencil} size={0.8} />}
+                                                onClick={() => onChange_STATE_NEW_ROLE(true)}
+                                            />
+                                            <Button
+                                                className="rnv_btp_dft"
+                                                size="small"
+                                                icon={<Icon path={mdiDelete} size={0.8} />}
+                                                onClick={() =>
+                                                    onDeleRoleAcce(
+                                                        LIST_SIN_PERF_SIST.find(
+                                                            (it) => it.abreviacion === SIN_PERF_SIST_ROLE_DEFA.abreviacion
+                                                        )
+                                                    )
+                                                }
+                                            />
+                                        </>
+                                    )}
                                 </Flex>
                             </Form.Item>
                         </Col>
-                    }
+                    )}
                 </Row>
             </Form>
+            
             <RnvLoading rnv_Loading={ action == "creaSoli" ? (LIST_SIN_ACCE_IFX_isLoading || LIST_SIN_PERF_SIST_isLoading) : action === "editSoli" || action === "detaSoli" || action === "infoSoli" ? LIST_SIN_ACCE_SOLI_INFX_isLoading : false }>
                 <Table
                     columns={ columns }

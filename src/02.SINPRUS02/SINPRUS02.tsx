@@ -64,15 +64,15 @@ export const SINPRUS02:FC<IRnvSessionParams> = ( { renuevo } ) => {
                     rnv_level2={infoPrograma.subModulo}
                     rnv_Title={infoPrograma.programa}
                     rnv_v_progra={version}
-                  />
-                }
-                BodyChildrens={
-                  <AppRnvProvider>
-                    <AppRnv />
+                    />
+                  }
+                  BodyChildrens={
+                    <AppRnvProvider>
+                      <AppRnv />
                   </AppRnvProvider>
                 }
                 FootChildrens={<RnvFooter />}
-              />
+                />
             </RenuevoProvider>
           </QueryClientProvider>
           {contextModalSINPRUS02}

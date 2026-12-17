@@ -10,8 +10,7 @@ interface I_InfoFormPerf {
 
 export const InfoFormPerf:FC<I_InfoFormPerf> = ( { DATA_CARG_INFO } ) => {
 
-    if( DATA_CARG_INFO === null ) return <p>Sin informacion de Propietarios a mostrar.</p>
-
+    if( DATA_CARG_INFO === null ) return <Alert message="Sin informacion de Propietarios a mostrar." type="info" showIcon />
     const { nombreCargo, tipoCargo, nivelCargo, cargoSupervisor } = DATA_CARG_INFO
 
     return (
