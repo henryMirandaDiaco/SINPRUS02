@@ -40,19 +40,20 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
 
     const COLU_SUBT_SOPE : TableColumnsType<I_DATA_SOLI_PERF> = [
         {
-            title: 'Nro de Solicitud',
+            title: 'Nro Soli.',
             dataIndex: 'numeroSolicitud',
             sortDirections: ['ascend', 'descend'],
-            fixed: 'left',
+            // fixed: 'left',
+            width: '7%',
             sorter: (a, b) => a.numeroSolicitud - b.numeroSolicitud,
             ...useSearchColumn<I_DATA_SOLI_PERF>( { dataIndex: 'numeroSolicitud' } )
         },
         {
-            title: 'Nomb. Perfil',
+            title: 'Perfil',
             dataIndex: 'nombrePerfil',
             sortDirections: ['ascend', 'descend'],
             fixed: 'left',
-            width: 250,
+            width: '20%',    
             sorter: (a, b) => a.nombrePerfil.localeCompare(b.nombrePerfil),
             ...useSearchColumn<I_DATA_SOLI_PERF>( { dataIndex: 'nombrePerfil' } )
         },
@@ -60,6 +61,7 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
             title: 'Cargo de Propietario',
             dataIndex: 'descripcionCargoPropietario',
             sortDirections: ['ascend', 'descend'],
+            width: '20%',
             sorter: (a, b) => a.descripcionCargoPropietario.localeCompare(b.descripcionCargoPropietario),
             ...useSearchColumn<I_DATA_SOLI_PERF>( { dataIndex: 'descripcionCargoPropietario' } )
         },
@@ -67,13 +69,15 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
             title: 'Cargo de Perfil',
             dataIndex: 'descripcionCargoPerfil',
             sortDirections: ['ascend', 'descend'],
+            width: '20%',
             sorter: (a, b) => a.descripcionCargoPerfil.localeCompare(b.descripcionCargoPerfil),
             ...useSearchColumn<I_DATA_SOLI_PERF>( { dataIndex: 'descripcionCargoPerfil' } )
         },
         {
-            title: 'Tipo de Solicitud',
+            title: 'Tipo',
             dataIndex: 'descripcionTipoSolicitud',
             sortDirections: ['ascend', 'descend'],
+            width: '10%',
             sorter: (a, b) => a.descripcionTipoSolicitud.localeCompare(b.descripcionTipoSolicitud),
             ...useSearchColumn<I_DATA_SOLI_PERF>( { dataIndex: 'descripcionTipoSolicitud' } ),
             render: ( _ , record ) => ( 
@@ -81,9 +85,10 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
             )
         },
         {
-            title: 'Descripcion de estado',
+            title: 'Estado',
             dataIndex: 'descripcionEstado',
             sortDirections: ['ascend', 'descend'],
+            width: '10%',
             sorter: (a, b) => a.descripcionEstado.localeCompare(b.descripcionEstado),
             ...useSearchColumn<I_DATA_SOLI_PERF>( { dataIndex: 'descripcionEstado' } )
         },
@@ -91,6 +96,7 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
             title: 'TimeLine',
             dataIndex: 'estado',
             fixed: 'right',
+            width: '5%',
             render: ( _ , record ) => (
                 <Button className="rnv_btt_dft" size="small" icon={ <Icon path={mdiTimeline} size={.8} rotate={-90} /> } onClick={ () => { setSoliPerf(record), setStateModalSoliPerf(true) } }/>
             )
@@ -99,6 +105,7 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
             title: 'Acciones',
             dataIndex: 'acciones',
             fixed: 'right',
+            width: '8%',
             render: ( _ , record ) => (
                 <Flex align="center" justify="center" gap={15}>
                     {
@@ -356,6 +363,7 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
                     PerfSoliDad.solicitudPerfil.length ===  0 ? <p>No se tiene solicitudes de perfiles para mostrar.</p> :
                     <>
                         <Table 
+                            size="small"
                             columns={COLU_SUBT_SOPE}
                             dataSource={PerfSoliDad.solicitudPerfil}
                             rowKey="numeroSolicitud"
@@ -364,7 +372,15 @@ export const TableSoliPerf:FC<I_TableSoliPerf> = ( { PerfSoliDad, REGLA_COMI_AUT
                         />
                     </>
                 }
-                <RnvModals width={500} title="Estado de Solicitud" open={StateModalSoliPerf} destroyOnClose rnv_onCanc={ () => setStateModalSoliPerf(false) } rnv_typeEventModap="rnv_inf" rnv_TextBtnCanc="Volver" >
+                <RnvModals 
+                    centered
+                    width={500} 
+                    title="Estado de Solicitud" 
+                    open={StateModalSoliPerf} 
+                    destroyOnClose 
+                    rnv_onCanc={ () => setStateModalSoliPerf(false) } 
+                    rnv_typeEventModap="rnv_inf" 
+                    rnv_TextBtnCanc="Volver" >
                     <InfoSoliPerf record={SoliPerf} />
                 </RnvModals>
             </RnvLoading>

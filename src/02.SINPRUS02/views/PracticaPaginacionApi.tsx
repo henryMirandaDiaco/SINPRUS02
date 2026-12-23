@@ -1,5 +1,8 @@
 import { TableProps, Tag, Table } from "antd";
 import { useState, useEffect } from "react";
+import { Inicio } from "./ExtraViews/Inicio";
+import { Usuarios } from "./ExtraViews/Usuarios";
+import { ProviderTest } from "../contexts/contextTest/ProvideTest";
 
 interface UserRow {
   id: number;
@@ -14,6 +17,12 @@ export const PracticaPaginacionApi: React.FC = () => {
   const [paginaActual, setPaginaActual] = useState<number>(1);
   const [tamanioPagina, setTamanioPagina] = useState<number>(5);
   const [totalRegistros, setTotalRegistros] = useState<number>(0);
+
+  const [vista, setVista] = useState("inicio");
+
+  const onNavigateView = (view: string) => {
+    setVista(view);
+  };
 
   const cargarPagina = async (page: number, limit: number) => {
     setLoading(true);
@@ -68,29 +77,44 @@ export const PracticaPaginacionApi: React.FC = () => {
   };
 
   return (
-    <div style={{ padding: 16 }}>
-      <p>
-        <strong>Página actual:</strong> {paginaActual} |{" "}
-        <strong>Total en API:</strong> {totalRegistros}
-      </p>
+    <ProviderTest data={{
+          nombre: "Juan",
+          paterno: "Pérez",
+          materno: "López",
+          edad: 25
+        }}>
+      <div style={{ padding: 16 }}>
+        {vista === "inicio" && (
+          <Inicio onNavigateView={onNavigateView} />
+        )}
 
-      <Table
-        columns={columns}
-        dataSource={data}
-        rowKey="id"
-        bordered
-        loading={loading}
-        pagination={{
-          current: paginaActual,
-          pageSize: tamanioPagina,
-          total: totalRegistros,    
-          pageSizeOptions: [3, 5, 10],
-          showSizeChanger: true,
-          showTotal: (total, range) =>
-            `Página ${paginaActual} — Mostrando ${range[0]}-${range[1]} de ${total}`,
-        }}
-        onChange={handleTableChange}
-      />
-    </div>
+        {vista === "usuarios" && (
+          <Usuarios onNavigateView={onNavigateView} />
+        )}
+
+        <p>
+          <strong>Página actual:</strong> {paginaActual} |{" "}
+          <strong>Total en API:</strong> {totalRegistros}
+        </p>
+
+        <Table
+          columns={columns}
+          dataSource={data}
+          rowKey="id"
+          bordered
+          loading={loading}
+          pagination={{
+            current: paginaActual,
+            pageSize: tamanioPagina,
+            total: totalRegistros,    
+            pageSizeOptions: [3, 5, 10],
+            showSizeChanger: true,
+            showTotal: (total, range) =>
+              `Página ${paginaActual} — Mostrando ${range[0]}-${range[1]} de ${total}`,
+          }}
+          onChange={handleTableChange}
+          />
+      </div>
+    </ProviderTest>
   );
 };

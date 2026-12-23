@@ -88,7 +88,6 @@ export const useAcciSoliPerf = () => {
                     Sistemas: dataSistPost,
                     Accesos: dataAccePost
                 } 
-                console.log(dataSendPost);
                 SINPRUS02_MUTA_SOLI_PERF.mutate({ BODY_POST: dataSendPost })
             }else{
                 RnvToast({
@@ -496,7 +495,6 @@ export const useAcciSoliPerf = () => {
                     Sistemas: sistem,
                     Accesos: data0!.concat(data1!.concat(data2!))
                 }
-                console.log(sendPostBodySol);
                 SINPRUS02_MUTA_SOLI_PERF.mutate({ BODY_POST: sendPostBodySol })
             },
         })

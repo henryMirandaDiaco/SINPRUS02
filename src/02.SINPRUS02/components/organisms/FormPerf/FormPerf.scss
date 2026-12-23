@@ -1,0 +1,36 @@
+/* Igualar altura entre slides dentro del Carousel */
+.rnv-carousel-auto-height .slick-track {
+    display: flex !important;
+    align-items: stretch;
+}
+
+.rnv-carousel-auto-height .slick-slide {
+    height: auto !important;
+    display: flex !important;
+    min-width: 0;
+}
+
+.rnv-carousel-auto-height .slick-slide > div {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rnv_form_carusel {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Si este Card está al lado de otro Card en Row/Flex y quieres que ambos midan igual */
+.rnv-card-equal-height {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.rnv-card-equal-height .ant-card-body {
+    flex: 1;
+    min-height: 0;
+}

@@ -1,0 +1,37 @@
+/* Centrar las fechas y placeholders del RangePicker */
+.rnv-center-picker .ant-picker-input > input {
+    text-align: center;
+}
+
+/* Opcional: centrar el label "F. Registro" (si no usa labelAlign que lo fuerce) */
+.rnv-center-picker .ant-form-item-label,
+.rnv-center-picker .ant-form-item-label > label {
+    text-align: center;
+    justify-content: center;
+}
+
+/* Contenedor del paginador ocupando todo el ancho */
+.rnv-table-pagination .ant-table-pagination.ant-pagination {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Empuja el paginador a la derecha y deja el texto a la izquierda */
+.rnv-table-pagination .ant-pagination-total-text {
+    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ant-table-cell{
+    padding: 0;
+}
+
+:root {
+    --rnv_bp_dft: #0483ca;
+}
+
+.azul {
+    background-color: var(--darkreader-bg--rnv_bp_dft, var(--rnv_bp_dft, #0483ca));
+}

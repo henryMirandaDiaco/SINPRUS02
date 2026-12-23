@@ -12,7 +12,6 @@ import { AppRnvContext } from "../contexts/contextAppRnv/AppRnvContext";
 import { DetaPerfView } from "./DetaPerfView/DetaPerfView";
 import { RnvLoading } from "../../01.dynasty/components/UI/templates";
 import { useInfoInicializa } from "../../01.dynasty/hooks/03.Gtwy";
-import { PracticaPaginacionApi } from "./PracticaPaginacionApi";
 
 export const AppRnv = () => {
 
@@ -30,7 +29,6 @@ export const AppRnv = () => {
             <ProviderAcci acciHook={ { PARA_ACCI: { SINPRUS02_MUTA_AUTO_SOLI_PERF_isPending, SINPRUS02_MUTA_SOLI_PERF_isPending, formRef01 }, METO_ACCI: { onAproSoliPerf, onAutoSoliPerf, onBajaPerfSoli, onDeleSoliPerf, onEditSoliPerf, onRechSoliPerf, onRegiSoliPerf, onSendSoliPerf } } } >
                 {
                     [
-                        // <PracticaPaginacionApi />,
                         <ListSoliPerfView/>,
                         <CreaSoliPerfView/>,
                         <EditSoliPerfView/>,

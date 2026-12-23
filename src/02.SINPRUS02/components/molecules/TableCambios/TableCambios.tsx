@@ -36,6 +36,7 @@ export const TableCambios:FC<I_TableCambios> = ( { DATA_SOUR_CAMB_PERF } ) => {
     ];
     return (
         <Table
+            size='small'
             style={{ width: '100%' }}
             columns={columns}
             dataSource={DATA_SOUR_CAMB_PERF}

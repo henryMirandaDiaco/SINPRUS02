@@ -1,4 +1,54 @@
 .rnv_form_carusel {
     margin: 0;
-    padding: 8px 0;
+    padding: 0px 0;
+    margin-bottom: 8px;
+}
+
+.rnv-carousel-auto-height .slick-track {
+    display: flex;
+    align-items: flex-start;
+}
+
+.rnv-carousel-auto-height .slick-slide:not(.slick-active) {
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none;
+}
+
+.rnv-carousel-auto-height .slick-slide.slick-active > div > .rnv_form_carusel,
+.rnv-carousel-auto-height .slick-slide.slick-active .rnv_form_carusel {
+    height: auto;
+}
+
+:root {
+    --rnv_bp_dft: #0483ca;
+}
+
+.azul{
+    background-color: red;
+}
+
+.rnv-carousel-auto-height .slick-list {
+    overflow: hidden;
+}
+
+.rnv-carousel-auto-height .slick-track {
+    display: flex;
+    align-items: flex-start;
+}
+
+.rnv-carousel-auto-height .slick-slide {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.rnv-carousel-auto-height .slick-slide > div {
+    width: 100%;
+    min-width: 0;
+}
+
+.rnv_form_carusel {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto; /* si la tabla necesita scroll horizontal, que quede dentro del slide */
 }

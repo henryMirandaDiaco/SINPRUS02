@@ -21,13 +21,9 @@ export const SINPRUS02:FC<IRnvSessionParams> = ( { renuevo } ) => {
     const [ rnvModalSINPRUS02, contextModalSINPRUS02 ] = Modal.useModal();
     const [ rnvNotifSINPRUS02, contextNotifSINPRUS02 ] = notification.useNotification();
  
-    console.log(infoPrograma);
-    
     const version = import.meta.env.VITE_APP_VERSION;
     const prod = import.meta.env.PROD;
-    console.log(prod)
     const mode: I_RnvMode = prod ? "prod" : "devp";
-    console.log(import.meta.env.DEV)
     if (import.meta.env.DEV) {
         session.KeyTokenCore = import.meta.env.VITE_TOKEN;
         webconf.web_server[0].path = "https://cdevrenuevows.diaconia.bo/DiaconiaWsdlNetServices";
@@ -69,8 +65,8 @@ export const SINPRUS02:FC<IRnvSessionParams> = ( { renuevo } ) => {
                   BodyChildrens={
                     <AppRnvProvider>
                       <AppRnv />
-                  </AppRnvProvider>
-                }
+                    </AppRnvProvider>
+                  }
                 FootChildrens={<RnvFooter />}
                 />
             </RenuevoProvider>

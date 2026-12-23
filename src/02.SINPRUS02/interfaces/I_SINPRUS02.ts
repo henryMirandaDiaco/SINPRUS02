@@ -194,7 +194,7 @@ export interface I_FILT_SOPE_LIST {
 export interface I_FORM_SOPE_FILT{
     FS_ESTA_SOLI: number;
     FI_NUME_SOLI: number;
-    FD_RANG_SOLI: Dayjs[]
+    FD_RANG_SOLI: Dayjs[];
 }
 /************************************************* */
 export interface I_DATA_MODU {
@@ -359,6 +359,12 @@ export interface I_FormRoleAcce {
     PRMT_ABRE_ROLE: string;
     PRMT_NOMB_ROLE: string;
 }
+
+export interface I_Pagi_Busq {
+    page: number;      // Página actual (normalmente base 1; si tu API usa base 0, envía page - 1)
+    pageSize: number;
+}
+
 /****************************************** */
 export interface I_SistAcce {
     activo: number,

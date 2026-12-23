@@ -1,5 +1,6 @@
 import { createContext } from "react";
-import { I_Persona } from "./ProvideTest";
+import { I_TestContext } from "./ProvideTest";
 
 
-export const TestContext = createContext<I_Persona>( { } as I_Persona );
+export const TestContext = createContext<I_TestContext | undefined
+>(undefined);

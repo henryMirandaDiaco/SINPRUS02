@@ -1,6 +1,6 @@
 import { FC, useContext, useEffect, useState } from "react";
 import { I_AcceSistInte, I_DATA_MODU } from "../../../interfaces/I_SINPRUS02";
-import { Button, Checkbox, Col, Flex, Form, Row, Select, Table, TableColumnsType } from "antd";
+import { Button, Checkbox, Flex, Form, Select, Table, TableColumnsType } from "antd";
 import { useSearchColumn } from "../../../../01.dynasty/hooks/00.Dyna";
 import Icon from "@mdi/react";
 import { mdiDelete, mdiMinusCircle, mdiPencil, mdiPlus, mdiPlusCircle } from "@mdi/js";
@@ -42,7 +42,8 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
             title: 'Código', 
             dataIndex: 'codigoModulo', 
             key: 'codigoModulo',
-            fixed: 'left',
+            // fixed: 'left',
+            width: '10%',
             sorter: (a , b) => a.codigoModulo - b.codigoModulo,
             ...useSearchColumn<I_DATA_MODU>( { dataIndex: 'codigoModulo' } )
         },
@@ -50,15 +51,18 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
             title: 'Descripción', 
             dataIndex: 'descripcionModulo', 
             key: 'descripcionModulo',
+            width: '80%',
             sorter: (a , b) => a.descripcionModulo.localeCompare(b.descripcionModulo),
             ...useSearchColumn<I_DATA_MODU>( { dataIndex: 'descripcionModulo' } )
         },
         {
             title: 'Accion',
             dataIndex: 'accion',
-            fixed: 'right',
+            // fixed: 'right',
+            width: '10%',
             render: ( _ , recodModu ) => (
                 <Checkbox
+                    className="rnv_chk_dft"
                     checked={ PRMT_DATA_ACCE.includes(recodModu.keyModu) }
                     disabled={ PRMT_NULL_PERF || action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
                     onChange={ e => onSeleAccePerf( recodModu.keyModu, "", "", e.target.checked, PRMT_TIPO_SIST, 1 ) }
@@ -68,12 +72,6 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
         Table.EXPAND_COLUMN
     ];
 
-    const ocultarAccionesRnv =
-        action === "infoSoli" ||
-        action === "detaSoli" ||
-        tipoSoli === "bajaPerf" ||
-        (action === "perfDeta" && tipoSoli === "view");
-
     useEffect(() => {
         if( action === "creaSoli" && tipoSoli === "altaPerf" ){
             if(!PerfCopy){
@@ -82,15 +80,10 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                     FS_PERF_SIST: SIN_PERF_SIST_ROLE_DEFA.abreviacion
                 })
             }else{
-                //console.log( "PERFIL COPIADO" );
                 if(!STAT_SIN_CHAN_COPY_PERF){
-                    //console.log( "2.0" );
                     if(PRMT_DATA_ACCE_COPY){
-                        //console.log( "2.0.1" );
                         if(PRMT_DATA_ACCE_COPY.codigoRol === null){
-                            //console.log( "2.0.2" );
                             if( !PRMT_ADDI_PERF ){
-                                //console.log( "2.0.4" );
                                 FORM_PERF_SELE_SIST.setFieldsValue({
                                     FS_PERF_SIST: ""
                                 })
@@ -98,7 +91,6 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                                 setPerfNull(true, PRMT_TIPO_SIST)
                                 onChange_STAT_CHAN_COPY(false)
                             }else{
-                                //console.log( "2.0.5" );
                                 onSetDataAcce( LIST_SIN_ACCE_RNV, SIN_PERF_SIST_ROLE_DEFA.abreviacion, SIN_PERF_SIST_ROLE_DEFA.perfilExistente, PRMT_TIPO_SIST )
                                 FORM_PERF_SELE_SIST.setFieldsValue({
                                     FS_PERF_SIST: SIN_PERF_SIST_ROLE_DEFA.abreviacion
@@ -106,19 +98,13 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                                 setPerfNull(false, PRMT_TIPO_SIST)
                             }
                         }else{
-                            //console.log( "2.0.3" );
                             if( !PRMT_ADDI_PERF ){
-                                //console.log( "2.0.3.1" );
                                 const rolExist = LIST_SIN_PERF_SIST.findIndex( it => it.id.toString() === PRMT_DATA_ACCE_COPY.codigoRol )
                                 if(rolExist === -1 ){
-                                    //console.log( "2.0.3.2" );
                                     setPerfNull(true, PRMT_TIPO_SIST)
                                     onChange_STAT_CHAN_COPY(false)
                                     setDataAccePef( [], "", 0, PRMT_TIPO_SIST )
                                 }else{
-                                    //console.log( "2.0.3.3" );
-                                    //console.log(LIST_SIN_PERF_SIST[rolExist].abreviacion);
-                                    
                                     FORM_PERF_SELE_SIST.setFieldsValue({
                                         FS_PERF_SIST: LIST_SIN_PERF_SIST[rolExist].abreviacion
                                     })
@@ -126,8 +112,6 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                                     setPerfNull(false, PRMT_TIPO_SIST)
                                 }
                             }else{
-                                //console.log( "2.0.3.4" );
-                                // solo actualizamos el perfil pero no los datos.
                                 FORM_PERF_SELE_SIST.setFieldsValue({
                                     FS_PERF_SIST: SIN_PERF_SIST_ROLE_DEFA.abreviacion
                                 })
@@ -138,14 +122,12 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                     }
                 }else{
                     if(!PRMT_ADDI_PERF){ 
-                        //console.log( "2.1" );
                         onSetDataAcce( LIST_SIN_ACCE_RNV, SIN_PERF_SIST_ROLE_DEFA.abreviacion, SIN_PERF_SIST_ROLE_DEFA.perfilExistente, PRMT_TIPO_SIST )
                         FORM_PERF_SELE_SIST.setFieldsValue({
                             FS_PERF_SIST: SIN_PERF_SIST_ROLE_DEFA.abreviacion
                         })  
                         setPerfNull(false, PRMT_TIPO_SIST)
                     }else{
-                        //console.log( "2.2" );
                         FORM_PERF_SELE_SIST.setFieldsValue({
                             FS_PERF_SIST: SIN_PERF_SIST_ROLE_DEFA.abreviacion
                         })  
@@ -286,106 +268,207 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                 <Form
                     form={FORM_PERF_SELE_SIST}
                     style={{ width: '100%' }}
-                    // layout="vertical"
                 >
-                    <Row gutter={[8, 0]} style={{display:'stretch'}} >
-                        <Col
-                            xs={24}
-                            sm={24}
-                            md={ocultarAccionesRnv ? 24 : 18}
-                            lg={ocultarAccionesRnv ? 24 : 18}
-                        >
-                            <Form.Item
-                                label="Renuevo:"
-                                name="FS_PERF_SIST"
-                                style={{ marginBottom: 0 }}
-                                rules={[
-                                    {
+                    <Flex
+                        wrap="wrap"
+                        // align="center"
+                        justify="center"
+                        gap={8}
+                        style={{ width: '100%' }}
+                    >
+                        <Form.Item
+                            label="Renuevo"
+                            name="FS_PERF_SIST"
+                            rules={[
+                                {
                                     required: true,
-                                    message: "Porfavor Seleccione un Perfil RNV",
-                                    },
-                                ]}
-                            >
+                                    message: "Porfavor Seleccione un Perfil RNV"
+                                }
+                            ]}
+                            style={{
+                                flex: '1 1 260px', // Crece para llenar espacio; baja de fila en pantallas estrechas
+                                minWidth: 0,
+                                marginBottom: 0,
+                            }}
+                        >
                             <Select
-                                size="small"
                                 showSearch
-                                style={{ width: "100%", margin: 0 }}
+                                size="small"
                                 placeholder="Seleccione un perfil renuevo"
                                 loading={LIST_SIN_PERF_SIST_isLoading}
                                 disabled={
-                                PRMT_ADDI_PERF ||
-                                action === "infoSoli" ||
-                                action === "detaSoli" ||
-                                tipoSoli === "bajaPerf" ||
-                                tipoSoli === "view"
+                                    PRMT_ADDI_PERF ||
+                                    action === "infoSoli" ||
+                                    action === "detaSoli" ||
+                                    tipoSoli === "bajaPerf" ||
+                                    tipoSoli === "view"
                                 }
-                                status={LIST_SIN_PERF_SIST_isError ? "error" : undefined}
+                                status={LIST_SIN_PERF_SIST_isError ? "error" : ""}
                                 onChange={(value) => {
-                                const indice = LIST_SIN_PERF_SIST.find((it) => it.abreviacion == value);
-                                if (indice) {
-                                    onChange_CODI_PERF_DEFA(indice.id);
-                                    onChange_OBJEC_NEW_ROLE({
-                                    nombre: "",
-                                    perfilExistente: 1,
-                                    abreviacion: value,
-                                    });
-                                    onChange_STAT_CHAN_COPY(true);
-                                    setCHAN_ROLE_EDIT_SOLI(true);
-                                }
+                                    const indice = LIST_SIN_PERF_SIST.find((it) => it.abreviacion == value);
+                                    if (indice) {
+                                        onChange_CODI_PERF_DEFA(indice.id);
+                                        onChange_OBJEC_NEW_ROLE({ nombre: "", perfilExistente: 1, abreviacion: value });
+                                        onChange_STAT_CHAN_COPY(true);
+                                        setCHAN_ROLE_EDIT_SOLI(true);
+                                    }
                                 }}
                                 filterOption={(input, option) => {
-                                const children = option?.children?.toString().toLocaleUpperCase() || "";
-                                return children.includes(input.toLocaleUpperCase());
+                                    const children = option?.children?.toString().toLocaleUpperCase() || "";
+                                    return children.includes(input.toLocaleUpperCase());
                                 }}
                             >
                                 {LIST_SIN_PERF_SIST.map((item, index) => (
-                                <Select.Option key={index} value={item.abreviacion}>
-                                    {`${item.id} - ${item.abreviacion} - ${item.nombre}`}
-                                </Select.Option>
+                                    <Select.Option key={index} value={item.abreviacion}>
+                                        {item.id + " - " + item.abreviacion + " - " + item.nombre}
+                                    </Select.Option>
                                 ))}
                             </Select>
-                            </Form.Item>
-                        </Col>
+                        </Form.Item>
 
-                        {!ocultarAccionesRnv && (
-                            <Col xs={24} sm={24} md={6} lg={6}>
-                            <Form.Item style={{ marginBottom: 0 }}>
-                                <Flex gap={5} align="center" justify="flex-start" style={{ margin: 0 }}>
+                        {!(
+                            action === "infoSoli" ||
+                            action === "detaSoli" ||
+                            tipoSoli === "bajaPerf" ||
+                            (action === "perfDeta" && tipoSoli === "view")
+                        ) && (
+                            <Flex gap={5} justify="flex-start" style={{ flexShrink: 0 }}>
                                 {!PRMT_ADDI_PERF ? (
                                     <Button
+                                        className="rnv_btp_dft"
+                                        size="small"
+                                        icon={<Icon path={mdiPlus} size={0.8} />}
+                                        onClick={() => onChange_STATE_NEW_ROLE(true)}
+                                        iconPosition="start"
+                                        style={{marginTop: 4}}
+                                    >
+                                        Añadir
+                                    </Button>
+                                ) : (
+                                    <>
+                                        <Button
+                                            className="rnv_btp_dft"
+                                            size="small"
+                                            icon={<Icon path={mdiPencil} size={0.8} />}
+                                            onClick={() => onChange_STATE_NEW_ROLE(true)}
+                                            iconPosition="start"
+                                            style={{marginTop: 4}}
+                                        >
+                                            Editar
+                                        </Button>
+                                        <Button
+                                            className="rnv_btp_dft"
+                                            size="small"
+                                            icon={<Icon path={mdiDelete} size={0.8} />}
+                                            onClick={() => {
+                                                onDeleRoleAcce(
+                                                    LIST_SIN_PERF_SIST.find(
+                                                        (it) => it.abreviacion === SIN_PERF_SIST_ROLE_DEFA.abreviacion
+                                                    )
+                                                );
+                                            }}
+                                            iconPosition="start"
+                                            style={{marginTop: 4}}
+                                        >
+                                            Eliminar
+                                        </Button>
+                                    </>
+                                )}
+                            </Flex>
+                        )}
+                    </Flex>
+                    {/* <Form.Item
+                        label="Renuevo:"
+                        name="FS_PERF_SIST"
+                        style={{
+                            marginBottom: 0,
+                            width: "100%",
+                        }}
+                        rules={[
+                            {
+                                required: true,
+                                message: "Porfavor Seleccione un Perfil RNV",
+                            },
+                        ]}
+                    >
+                        <Space.Compact block style={{ width: "100%" }}>
+                            <Select
+                                size="small"
+                                showSearch
+                                style={{ flex: 1, minWidth: 0, margin: 0 }}
+                                placeholder="Seleccione un perfil renuevo"
+                                loading={LIST_SIN_PERF_SIST_isLoading}
+                                disabled={
+                                    PRMT_ADDI_PERF ||
+                                    action === "infoSoli" ||
+                                    action === "detaSoli" ||
+                                    tipoSoli === "bajaPerf" ||
+                                    tipoSoli === "view"
+                                }
+                                status={LIST_SIN_PERF_SIST_isError ? "error" : undefined}
+                                onChange={(value) => {
+                                    const indice = LIST_SIN_PERF_SIST.find((it) => it.abreviacion == value);
+                                    if (indice) {
+                                        onChange_CODI_PERF_DEFA(indice.id);
+                                        onChange_OBJEC_NEW_ROLE({
+                                            nombre: "",
+                                            perfilExistente: 1,
+                                            abreviacion: value,
+                                        });
+                                        onChange_STAT_CHAN_COPY(true);
+                                        setCHAN_ROLE_EDIT_SOLI(true);
+                                    }
+                                }}
+                                filterOption={(input, option) => {
+                                    const children = option?.children?.toString().toLocaleUpperCase() || "";
+                                    return children.includes(input.toLocaleUpperCase());
+                                }}
+                            >
+                                {LIST_SIN_PERF_SIST.map((item, index) => (
+                                    <Select.Option key={index} value={item.abreviacion}>
+                                        {`${item.id} - ${item.abreviacion} - ${item.nombre}`}
+                                    </Select.Option>
+                                ))}
+                            </Select>
+
+                            {!ocultarAccionesRnv && !PRMT_ADDI_PERF && (
+                                <Button
                                     className="rnv_btp_dft"
                                     size="small"
                                     icon={<Icon path={mdiPlus} size={0.8} />}
                                     onClick={() => onChange_STATE_NEW_ROLE(true)}
-                                    />
-                                ) : (
-                                    <>
-                                    <Button
-                                        className="rnv_btp_dft"
-                                        size="small"
-                                        icon={<Icon path={mdiPencil} size={0.8} />}
-                                        onClick={() => onChange_STATE_NEW_ROLE(true)}
-                                    />
-                                    <Button
-                                        className="rnv_btp_dft"
-                                        size="small"
-                                        icon={<Icon path={mdiDelete} size={0.8} />}
-                                        onClick={() => {
+                                    iconPosition={'start'}
+                                > Añadir </Button>
+                            )}
+
+                            {!ocultarAccionesRnv && PRMT_ADDI_PERF && (
+                                <Button
+                                    className="rnv_btp_dft"
+                                    size="small"
+                                    icon={<Icon path={mdiPencil} size={0.8} />}
+                                    onClick={() => onChange_STATE_NEW_ROLE(true)}
+                                    iconPosition={'start'}
+                                > Editar </Button>
+                            )}
+
+                            {!ocultarAccionesRnv && PRMT_ADDI_PERF && (
+                                <Button
+                                    className="rnv_btp_dft"
+                                    size="small"
+                                    icon={<Icon path={mdiDelete} size={0.8} />}
+                                    onClick={() => {
                                         const encontrado = LIST_SIN_PERF_SIST.find(
                                             (it) => it.abreviacion === SIN_PERF_SIST_ROLE_DEFA.abreviacion
                                         );
                                         if (encontrado) {
                                             onDeleRoleAcce(encontrado);
                                         }
-                                        }}
-                                    />
-                                    </>
-                                )}
-                                </Flex>
-                            </Form.Item>
-                            </Col>
-                        )}
-                    </Row>
+                                    }}
+                                    iconPosition={'start'}
+                                > Eliminar </Button>
+                            )}
+                        </Space.Compact>
+                    </Form.Item> */}
                 </Form>
             </RnvLoading>
             <RnvLoading rnv_Loading={ action == "creaSoli" ? LIST_SIN_ACCE_RNV_isLoading : action === "editSoli" || action === "detaSoli" || action === "infoSoli" ? LIST_SIN_ACCE_SOLI_RNVO_isLoading : false }>
@@ -403,7 +486,7 @@ export const TableAcceRnv:FC<I_TableAcceRnv> = ( { PRMT_TIPO_SIST, PRMT_DATA_ACC
                     showSorterTooltip={ false }
                     pagination={ { pageSize: 10 } }
                     rowKey={"keyModu"}
-                    scroll={{ x: 'max-content' }}
+                    // scroll={{ x: 'max-content' }}
                     expandable={{
                         expandedRowRender: ( record ) => <TableSubm PRMT_MODU_ACCE={record} PRMT_DATA_ACCE={PRMT_DATA_ACCE} PRMT_TIPO_SIST={PRMT_TIPO_SIST} PRMT_NULL_PERF={PRMT_NULL_PERF} />,
                         expandIcon: ({ expanded, onExpand, record }) =>

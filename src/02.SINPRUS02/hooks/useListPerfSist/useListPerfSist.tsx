@@ -62,10 +62,6 @@ export const useListPerfSist = ( { PRMT_TIPO_SIST, PRMT_KEYQ_LIST_PERF }: I_useL
     const onRegiRoleAcce = async () => {
         try {
             await formRef02.current?.validateFields()
-
-            //console.log(formRef02.current?.getFieldValue('PRMT_ABRE_ROLE'));
-            
-            
             const mutationResponse = await SINPRUS02_MUTA_VERI_ROLE.mutateAsync({
               PRMT_USER_ABRE: formRef02.current?.getFieldValue('PRMT_ABRE_ROLE')
             });
@@ -149,8 +145,10 @@ export const useListPerfSist = ( { PRMT_TIPO_SIST, PRMT_KEYQ_LIST_PERF }: I_useL
                         // setCODI_PERF_DEFAULT( record.id )
                         // setPERF_EXIS(0)
                         // onChangeStatePerf(false)
-                        // setstateRoleNew(true);
                         formRef02.current.resetFields();
+                        // setstateRoleNew(true);
+                        setSTATE_NEW_ROLE(false)
+                        
                     }
                 }
             }
@@ -200,12 +198,7 @@ export const useListPerfSist = ( { PRMT_TIPO_SIST, PRMT_KEYQ_LIST_PERF }: I_useL
                     setLIST_SIN_PERF_SIST([])
                 }else{
                     setLIST_SIN_PERF_SIST(SINPRUS02_QUERY_GET_LIST_PERF.data.data.perfiles)
-                    console.log(SINPRUS02_QUERY_GET_LIST_PERF.data.data);
-                    console.log(SINPRUS02_QUERY_GET_LIST_PERF.data.data.perfiles[0]?.abreviacion);
-                    console.log(SINPRUS02_QUERY_GET_LIST_PERF.data.data.perfiles.length);
                     if(SINPRUS02_QUERY_GET_LIST_PERF.data.data.perfiles.length){
-                        console.log("LISTA EN CERO");
-                        
                     }
                     setROLE_DEFA( { 
                         abreviacion: SINPRUS02_QUERY_GET_LIST_PERF.data.data.perfiles[0]?.abreviacion,

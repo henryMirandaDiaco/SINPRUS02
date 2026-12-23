@@ -22,8 +22,8 @@ export const TableProg:FC<I_TableProg> = ({ PRMT_DATA_ACCE, PRMT_SUBM_ACCE, PRMT
             title: 'Código', 
             dataIndex: 'codigoPrograma', 
             key: 'codigoPrograma',
-            width: 30,
-            fixed: 'left', 
+            width: '10%',
+            // fixed: 'left', 
             sorter: (a , b) => a.codigoPrograma - b.codigoPrograma,
             ...useSearchColumn<I_DATA_PROG>( { dataIndex: 'codigoPrograma' } )
         },
@@ -31,14 +31,15 @@ export const TableProg:FC<I_TableProg> = ({ PRMT_DATA_ACCE, PRMT_SUBM_ACCE, PRMT
             title: 'Descripción', 
             dataIndex: 'descripcionPrograma', 
             key: 'descripcionPrograma',
+            width: '80%',
             sorter: (a , b) => a.descripcionPrograma.localeCompare(b.descripcionPrograma),
             ...useSearchColumn<I_DATA_PROG>( { dataIndex: 'descripcionPrograma' } )
         },
         {
             title: 'Accion',
             dataIndex: 'accion',
-            width: 30,
-            fixed: 'right',
+            width: '10%',
+            // fixed: 'right',
             render: ( _ , recordProg ) => (
                 <Checkbox
                     disabled={ PRMT_NULL_PERF || action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
@@ -57,6 +58,7 @@ export const TableProg:FC<I_TableProg> = ({ PRMT_DATA_ACCE, PRMT_SUBM_ACCE, PRMT
                 columns={columns2}
                 dataSource={ action === "creaSoli" ? PRMT_SUBM_ACCE.programas : action == "detaSoli" || action == "infoSoli" || tipoSoli === "bajaPerf" ? PRMT_SUBM_ACCE.programas.filter( it => PRMT_DATA_ACCE.includes(it.keyProg) ) : PRMT_SUBM_ACCE.programas}
                 bordered
+                size="small"
                 scroll={{ x: 'max-content' }}
                 style={{ width: '100%' }}
                 showSorterTooltip={ false }

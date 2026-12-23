@@ -1,9 +1,9 @@
-import { Button, Checkbox, Flex, Table, TableColumnsType } from "antd"
+import { Button, Checkbox, Flex, Space, Table, TableColumnsType } from "antd"
 import { FC, useContext, useEffect } from "react"
 import { I_DATA_SIST } from "../../../interfaces/I_SINPRUS02"
 import { useSearchColumn } from "../../../../01.dynasty/hooks/00.Dyna"
 import Icon from "@mdi/react"
-import { mdiFormatListCheckbox, mdiMinusCircle, mdiPlaylistCheck, mdiPlusCircle } from "@mdi/js"
+import { mdiMinusCircle, mdiPlusCircle } from "@mdi/js"
 import { RnvLoading } from "../../../../01.dynasty/components/UI/templates"
 import { useListRoleSist } from "../../../hooks"
 import { AppRnvContext } from "../../../contexts/contextAppRnv/AppRnvContext"
@@ -24,12 +24,22 @@ export const TableRoleSist:FC<I_TableRoleSist> = ( { PRMT_CODI_SIST = 0, PRMT_CO
     const { LIST_SIRO_SIN, LIST_SIRO_SIN_isLoading } = useListRoleSist( { PRMT_CODI_SIST, PRMT_CODI_ROLE, PRMT_TIPO_SIST, PRMT_KEYQ_SIRO: "SINF_SIST_ROLE" } );
     const { SIST_DOMI_PERF, SIST_INTE_PERF, SIST_EXTE_PERF, SIST_REDE_PERF, LIST_ACCE_PERF_isLoading } = useListPerfAcce({ PRMT_KEYQ_LIST_ACCE_PERF:"KEY_ACCE_PERF_EXIST", PRMT_CODI_MODU: 0, PRMT_CODI_SUBM: 0, PRTM_CODI_PERF: perf ? perf.codigoPerfil : 0 });
 
+    const dataSourceSist =
+    action == "creaSoli"
+        ? LIST_SIRO_SIN.filter((it) => it.estadoSistema !== 9)
+        : action == "detaSoli" || action == "infoSoli" || tipoSoli === "bajaPerf"
+            ? LIST_SIRO_SIN.filter((it) => PRMT_DATA_SIST.includes(it.keySist))
+            : action === "editSoli"
+                ? LIST_SIRO_SIN.filter((it) => it.estadoSistema !== 9)
+                : LIST_SIRO_SIN.filter((it) => it.estadoSistema !== 9);
+
     const colums: TableColumnsType<I_DATA_SIST>  = [
         {
             title: "Sistema",
             key: "codigoSistema",
             dataIndex:"codigoSistema",
-            fixed: 'left',
+            // fixed: 'left',
+            width: "12%",
             sorter: (a , b) => a.codigoSistema - b.codigoSistema,
             ...useSearchColumn<I_DATA_SIST>( { dataIndex: 'codigoSistema' } )
         },
@@ -37,7 +47,7 @@ export const TableRoleSist:FC<I_TableRoleSist> = ( { PRMT_CODI_SIST = 0, PRMT_CO
             title: "Descripcion",
             key: "descripcionSistema",
             dataIndex:"descripcionSistema",
-            fixed: 'left',
+            width: "43%",
             sorter: (a , b) => a.descripcionSistema.localeCompare(b.descripcionSistema),
             ...useSearchColumn<I_DATA_SIST>( { dataIndex: 'descripcionSistema' } )
         },
@@ -45,22 +55,42 @@ export const TableRoleSist:FC<I_TableRoleSist> = ( { PRMT_CODI_SIST = 0, PRMT_CO
             title: "Nivel",
             key: "descripcionNivelSistema",
             dataIndex:"descripcionNivelSistema",
+            width: "18%",
             sorter: (a , b) => a.descripcionNivelSistema.localeCompare(b.descripcionNivelSistema),
             ...useSearchColumn<I_DATA_SIST>( { dataIndex: 'descripcionNivelSistema' } )
         },
         {
-            title: "Tipo Sistema",
+            title: "Tipo",
             key: "descripcionTipoSistema",
             dataIndex:"descripcionTipoSistema",
+            width: "19%",
             sorter: (a , b) => a.descripcionTipoSistema.localeCompare(b.descripcionTipoSistema),
             ...useSearchColumn<I_DATA_SIST>( { dataIndex: 'descripcionTipoSistema' } )
         },
         {
-            title: 'Accion',
+            title: (
+                <Space>
+                    {/* <span>Accion</span> */}
+                    <Checkbox
+                        title={
+                            dataSourceSist.length > 0 &&
+                            dataSourceSist.every((item) => PRMT_DATA_SIST.includes(item.keySist))
+                                ? "Deseleccionar todo"
+                                : "Seleccionar todo"
+                        }
+                        className="rnv_chk_dft"
+                        disabled={ action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
+                        checked={ dataSourceSist.length > 0 && dataSourceSist.every((item) => PRMT_DATA_SIST.includes(item.keySist)) }
+                        onChange={ (e) => onSeleSistPerf( "", "", e.target.checked, PRMT_TIPO_SIST, 0 ) }
+                    />
+                </Space>
+            ),
             key: 'accion',
-            fixed: 'right',
+            // fixed: 'right',
+            width: "8%",
             render: ( _: JSX.Element, record: I_DATA_SIST) => (
-                <Checkbox
+                <Checkbox 
+                    className="rnv_chk_dft"
                     disabled={ action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
                     checked={ PRMT_DATA_SIST.includes(record.keySist)}
                     onChange={ (e) => onSeleSistPerf( record.keySist, "", e.target.checked, PRMT_TIPO_SIST, 1 ) }
@@ -129,47 +159,31 @@ export const TableRoleSist:FC<I_TableRoleSist> = ( { PRMT_CODI_SIST = 0, PRMT_CO
         }
     }, [LIST_SIRO_SIN, action, dataSoliPerf])
     
-
     return (
         <RnvLoading rnv_Loading={LIST_SIRO_SIN_isLoading || LIST_ACCE_PERF_isLoading}>
             <Flex vertical gap={8} style={{display:'flex', alignItems:'flex-end'}}>
-                {
-                    action === "infoSoli" || action === "detaSoli" || ( action === "creaSoli" && tipoSoli === "view" ) || (action === "perfDeta" && tipoSoli === "view")
-                    ? null
-                    : 
-                    <Button 
-                        className="rnv_btp_dft" 
-                        size="small" 
-                        icon={ <Icon path={ PRMT_DATA_SIST.length == 0 ? mdiPlaylistCheck : mdiFormatListCheckbox } size={.8} /> } 
-                        onClick={ () => onSeleSistPerf( "", "", false, PRMT_TIPO_SIST, 0 ) }
-                        
-                    > { PRMT_DATA_SIST.length == 0 ? "Selecionar todos" : "Deseleccionar todos"} </Button>
-                }
-                
+                <div style={{width:'100%'}}>
                     <Table 
-                        columns={colums} 
-                        dataSource={ 
-                            action == "creaSoli" ? LIST_SIRO_SIN.filter( it => it.estadoSistema !== 9 ) : 
-                            action == "detaSoli" || action == "infoSoli" || tipoSoli === "bajaPerf" ? 
-                            LIST_SIRO_SIN.filter( it => PRMT_DATA_SIST.includes(it.keySist)) : 
-                            action === "editSoli" ? LIST_SIRO_SIN.filter( it => it.estadoSistema !== 9 ) : LIST_SIRO_SIN.filter( it => it.estadoSistema !== 9 ) 
-                        } 
-                        rowKey={"keySist"}
-                        bordered
-                        style={{ width: '100%' }}
-                        size="small"
-                        showSorterTooltip={ false }
-                        scroll={{ x: 'max-content' }}
-                        pagination={ { pageSize: 10 } }
-                        expandable={{
-                            expandedRowRender: ( record ) => <TableRole PRMT_DATA_SIST={PRMT_DATA_SIST} PRMT_SIST_DAD={record} PRMT_TIPO_SIST={PRMT_TIPO_SIST}/>,
-                            expandIcon: ({ expanded, onExpand, record }) => (
-                                expanded    
-                                ? ( <Button className="rnv_btt_dft" size="small" icon={ <Icon path={mdiMinusCircle} size={.8} /> } onClick={e => onExpand(record, e)} /> )
-                                : ( <Button className="rnv_btt_dft" size="small" icon={ <Icon path={mdiPlusCircle} size={.8} /> } onClick={e => onExpand(record, e)} /> )
-                            )
-                        }}
-                    />
+                    columns={colums} 
+                    dataSource={dataSourceSist} 
+                    rowKey={"keySist"}
+                    // rowSelection={rowSelection}
+                    bordered
+                    style={{ width: '100%' }}
+                    size="small"
+                    showSorterTooltip={ false }
+                    // scroll={{ x: 'max-content' }}
+                    pagination={ { pageSize: 11 } }
+                    expandable={{
+                        expandedRowRender: ( record ) => <TableRole PRMT_DATA_SIST={PRMT_DATA_SIST} PRMT_SIST_DAD={record} PRMT_TIPO_SIST={PRMT_TIPO_SIST}/>,
+                        expandIcon: ({ expanded, onExpand, record }) => (
+                            expanded    
+                            ? ( <Button className="rnv_btt_dft" size="small" icon={ <Icon path={mdiMinusCircle} size={.8} /> } onClick={e => onExpand(record, e)} /> )
+                            : ( <Button className="rnv_btt_dft" size="small" icon={ <Icon path={mdiPlusCircle} size={.8} /> } onClick={e => onExpand(record, e)} /> )
+                        )
+                    }}
+                />
+                </div>
             </Flex>
         </RnvLoading>
     )

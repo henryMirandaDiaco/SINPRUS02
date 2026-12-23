@@ -30686,8 +30686,6 @@ const RI = new ER(),
       [c, f] = qn.useModal(),
       [p, h] = Xw.useNotification();
     return (
-      console.log({ session: t, webconf: o, proxyct: a, assetsr: s }),
-      console.log(n),
       or.jsx(or.Fragment, {
         children: or.jsxs(dr, {
           locale: Q_,

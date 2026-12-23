@@ -24,8 +24,8 @@ export const TableSubm:FC<I_TableSubm> = ( { PRMT_MODU_ACCE, PRMT_DATA_ACCE, PRM
             title: 'Código', 
             dataIndex: 'codigoSubmodulo', 
             key: 'codigoSubmodulo' ,
-            fixed: 'left',
-            width: 30,
+            // fixed: 'left',
+            width: '10%',
             sorter: (a , b) => a.codigoSubmodulo - b.codigoSubmodulo,
             ...useSearchColumn<I_DATA_SUBM>( { dataIndex: 'codigoSubmodulo' } )
         },
@@ -33,14 +33,15 @@ export const TableSubm:FC<I_TableSubm> = ( { PRMT_MODU_ACCE, PRMT_DATA_ACCE, PRM
             title: 'Descripción', 
             dataIndex: 'descripcionSubmodulo', 
             key: 'descripcionSubmodulo',
+            width: '80%',
             sorter: (a , b) => a.descripcionSubmodulo.localeCompare(b.descripcionSubmodulo),
             ...useSearchColumn<I_DATA_SUBM>( { dataIndex: 'descripcionSubmodulo' } )
         },
         {
             title: 'Accion',
             dataIndex: 'accion',
-            fixed: 'right',
-            width: 30,
+            // fixed: 'right',
+            width: '10%',
             render: ( _ , recordSubm ) => (
                 <Checkbox
                     disabled={ PRMT_NULL_PERF || action === "infoSoli" || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
@@ -59,10 +60,11 @@ export const TableSubm:FC<I_TableSubm> = ( { PRMT_MODU_ACCE, PRMT_DATA_ACCE, PRM
                     columns={columns1}
                     dataSource={ action === "creaSoli" ? PRMT_MODU_ACCE.submodulos : action == "detaSoli" || action == "infoSoli" || tipoSoli === "bajaPerf" ? PRMT_MODU_ACCE.submodulos.filter( it => PRMT_DATA_ACCE.includes(it.keySubm) ) : PRMT_MODU_ACCE.submodulos}
                     bordered
+                    size="small"
                     style={{ width: '100%' }}
                     showSorterTooltip={ false }
                     pagination={ { pageSize: 5 } }
-                    scroll={{ x: 'max-content' }}
+                    // scroll={{ x: 'max-content' }}
                     rowKey={"keySubm"}
                     expandable={{
                         expandedRowRender: ( record ) => <TableProg PRMT_SUBM_ACCE={record} PRMT_DATA_ACCE={PRMT_DATA_ACCE} PRMT_TIPO_SIST={PRMT_TIPO_SIST} PRMT_NULL_PERF={PRMT_NULL_PERF} />,

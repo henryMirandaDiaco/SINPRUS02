@@ -20,20 +20,23 @@ export const TableRole:FC<I_TableRole> = ( { PRMT_SIST_DAD, PRMT_DATA_SIST, PRMT
             key: "keySist",
             title: 'Codigo de Rol',
             dataIndex: 'codigoRol',
-            fixed: 'left',
+            // fixed: 'left',
+            width: "20%",
             sorter: (a , b) => a.codigoRol - b.codigoRol,
             ...useSearchColumn<I_DATA_ROLE>( { dataIndex: 'codigoRol' } )
         },
         {
             title: 'Descripcion del Rol',
             dataIndex: 'descripcionRol',
+            width: "68%",
             sorter: (a , b) => a.descripcionRol.localeCompare(b.descripcionRol),
             ...useSearchColumn<I_DATA_ROLE>( { dataIndex: 'descripcionRol' } )
         },
         {
             title: 'Accion',
             key: 'accion',
-            fixed: 'right',
+            width: "12%",
+            // fixed: 'right',
             render: (_: JSX.Element, record: I_DATA_ROLE) => (
               <Checkbox
                 disabled={ action === "infoSoli"  || action === "detaSoli" || tipoSoli === "bajaPerf" || tipoSoli === "view" }
